@@ -160,3 +160,8 @@ Dirección de arte (estándar de JPProyectos, aprobada por el usuario el 2026-11
 - **Cambio (OK de Juan):** 5 cada 10 min dejaba llegar a 30 por hora desde una sola IP (el cupo de Resend es 100 por día, compartido). Ahora **3 por hora por IP**. Publicado con la CLI.
 - **Probado en producción** con pedidos sin `Origin`, que la función rechaza antes de mandar mail (no gastan Resend): `403 403 403 429 429`; la portada sigue en 200.
 - **No cubre:** muchas IPs a la vez. Si aparece abuso real, lo más sólido es una cuenta de Resend aparte para el sitio (cupo propio; la crea Juan y suma DNS en Antel).
+
+### 2026-11-29 — `/api/imagen-rota`: tope diario global de mails (Claude Code, Sonnet 5.5)
+- **Hallazgo de la auditoría del 2026-11-25 (medio):** el chequeo de `Origin` se puede falsificar fuera de un navegador; mandando todas las imágenes y directivas válidas se podían gastar hasta 73 mails por día del cupo de 100 de Resend, que comparten el formulario, GIDE y el CRM.
+- **Arreglo, sin guardar estado:** cada aviso cae en uno de `CUPO_DIARIO` (5) casilleros del día (hash FNV-1a de su clave) y ese casillero es la `Idempotency-Key` que va a Resend. Resend no reenvía una clave usada en las últimas 24 h (con otro cuerpo responde 409 `invalid_idempotent_request`, sin mandar). Resultado: como mucho 5 mails por día de estos avisos, entre todas las instancias. Lo que cae en un casillero ya usado queda solo en el log (`console.warn`), y el mail lo aclara.
+- **Probado:** test nuevo (todas las imágenes × 2 tipos + directivas → ≤ 5 claves por día; misma clave el mismo día, otra al día siguiente; el endpoint usa `aviso.idempotencia`), visto fallar antes del arreglo; 22 tests. **No probado** contra Resend real (para no gastar cupo).
