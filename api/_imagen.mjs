@@ -9,6 +9,11 @@
 // va a Resend; así, aunque alguien falsifique el Origin y mande todas las
 // combinaciones válidas, salen como mucho CUPO_DIARIO mails por día. Lo que cae en
 // un casillero ya usado ese día queda solo en el log (auditoría 2026-11-25).
+// RIESGO ACEPTADO (2026-11-29): con 5 pedidos falsos alguien puede ocupar los
+// casilleros y tapar los avisos reales de ese día, y dos problemas reales pueden
+// caer en el mismo casillero. Son avisos de diagnóstico; se prefiere eso a que se
+// pueda gastar el cupo de mails del formulario, GIDE y el CRM. Evitarlo requiere
+// guardar estado (un contador en una base).
 
 import imagenes from "./_imagenes.json" with { type: "json" };
 
@@ -27,7 +32,7 @@ const corto = (v, n) => String(v ?? "").replace(/[\u0000-\u001f\u007f]+/g, " ").
 // el CI falla si queda desactualizada) y directivas de CSP reales: así la
 // cantidad de claves distintas por día es fija y chica.
 const IMAGENES = new Set(imagenes);
-const DIRECTIVAS = new Set([
+export const DIRECTIVAS = new Set([
   "default-src", "script-src", "script-src-elem", "script-src-attr", "style-src", "style-src-elem",
   "style-src-attr", "img-src", "font-src", "connect-src", "media-src", "object-src", "frame-src",
   "child-src", "worker-src", "manifest-src", "form-action", "frame-ancestors", "base-uri",
@@ -64,7 +69,7 @@ export function avisoDeImagen(d, navegador, hoy = new Date().toISOString().slice
     "",
     ...Object.entries(datos).map(([k, v]) => `${k}: ${v || "—"}`),
     "",
-    `Llegan como mucho ${CUPO_DIARIO} mails por día de estos avisos; si hay más problemas el mismo día, quedan solo en el log.`,
+    `Llegan como mucho ${CUPO_DIARIO} mails por día de estos avisos; si hay más problemas el mismo día, quedan solo en el log de Vercel, que dura unos 30 minutos.`,
   ].join("\n");
   return { clave, idempotencia: `${hoy}|cupo|${casillero(clave)}`, asunto: `[sitio] ${tipo}: ${tipo === "seguridad" ? datos.detalle : datos.recurso}`, texto, datos };
 }
