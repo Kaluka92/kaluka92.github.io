@@ -35,3 +35,22 @@ test("tipos desconocidos o datos rotos no generan aviso", () => {
   assert.equal(avisoDeImagen({ tipo: "otra-cosa", recurso: "/a.png" }, UA), null);
   assert.equal(avisoDeImagen(null, UA), null);
 });
+
+test("tope diario: todas las imágenes y directivas juntas gastan como mucho CUPO_DIARIO mails por día", async () => {
+  const { CUPO_DIARIO, DIRECTIVAS } = await import("../api/_imagen.mjs");
+  const imagenes = (await import("../api/_imagenes.json", { with: { type: "json" } })).default;
+  const claves = new Set();
+  for (const recurso of imagenes) for (const tipo of ["imagen", "imagen-vacia"]) claves.add(avisoDeImagen({ tipo, recurso }, UA, "2026-11-29").idempotencia);
+  for (const detalle of DIRECTIVAS) claves.add(avisoDeImagen({ tipo: "seguridad", detalle }, UA, "2026-11-29").idempotencia);
+  assert.ok(Number.isInteger(CUPO_DIARIO) && CUPO_DIARIO > 0 && CUPO_DIARIO <= 5, `CUPO_DIARIO=${CUPO_DIARIO}`);
+  assert.ok(claves.size <= CUPO_DIARIO, `${claves.size} mails posibles por día`);
+  // El mismo problema cae siempre en el mismo lugar, y otro día es otra clave.
+  const a = avisoDeImagen({ tipo: "imagen", recurso: imagenes[0] }, UA, "2026-11-29");
+  assert.equal(a.idempotencia, avisoDeImagen({ tipo: "imagen", recurso: imagenes[0] }, "otro", "2026-11-29").idempotencia);
+  assert.notEqual(a.idempotencia, avisoDeImagen({ tipo: "imagen", recurso: imagenes[0] }, UA, "2026-11-30").idempotencia);
+});
+
+test("el endpoint manda a Resend la clave del cupo diario, no la del detalle", async () => {
+  const fuente = (await import("node:fs")).readFileSync(new URL("../api/imagen-rota.mjs", import.meta.url), "utf8");
+  assert.match(fuente, /"Idempotency-Key": aviso\.idempotencia/);
+});

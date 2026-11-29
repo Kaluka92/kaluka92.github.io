@@ -28,8 +28,8 @@ export async function POST(request) {
       headers: {
         Authorization: `Bearer ${clave}`,
         "Content-Type": "application/json",
-        // Resend descarta los pedidos con la misma clave por 24 h.
-        "Idempotency-Key": aviso.clave.slice(0, 256),
+        // Resend descarta los pedidos con la misma clave por 24 h: tope de CUPO_DIARIO mails por día.
+        "Idempotency-Key": aviso.idempotencia,
       },
       body: JSON.stringify({
         from: "Sitio JPProyectos <sitio@jpproyectos.com.uy>",
