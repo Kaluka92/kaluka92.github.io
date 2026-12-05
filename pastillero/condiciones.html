@@ -1,0 +1,336 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7e74b1P+fmjn2mKaSTfaL8pkHaq9RTJJHCgFIUt9nFQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Condiciones del Servicio de Pastillero</title>
+<meta name="description" content="Condiciones del Servicio de Pastillero, la app de recordatorios de medicamentos de JPProyectos.">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap');
+
+  :root {
+    --bg: #F5FBFA;
+    --surface: #FFFFFF;
+    --surface-2: #EEF7F5;
+    --text: #0F1E1C;
+    --muted: #55716D;
+    --border: #DCEAE7;
+    --accent: #0D9488;
+    --accent-ink: #FFFFFF;
+    --shadow: 0 1px 2px rgba(15,30,28,0.04), 0 8px 24px rgba(15,30,28,0.06);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0B1615;
+      --surface: #11201E;
+      --surface-2: #162624;
+      --text: #E8F3F1;
+      --muted: #96B0AC;
+      --border: #1E3330;
+      --accent: #35C4B4;
+      --accent-ink: #06211E;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0B1615;
+    --surface: #11201E;
+    --surface-2: #162624;
+    --text: #E8F3F1;
+    --muted: #96B0AC;
+    --border: #1E3330;
+    --accent: #35C4B4;
+    --accent-ink: #06211E;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .pagina {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  .volver {
+    display: inline-block;
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    margin-bottom: 28px;
+  }
+  .volver:hover { color: var(--accent); }
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+  .marca-icono {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .marca-icono svg { width: 22px; height: 22px; }
+  .marca-nombre {
+    font-family: 'Lora', Georgia, serif;
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: -0.01em;
+  }
+
+  h1 {
+    font-family: 'Lora', Georgia, serif;
+    font-weight: 700;
+    font-style: italic;
+    font-size: clamp(32px, 5.5vw, 44px);
+    line-height: 1.1;
+    margin: 0 0 14px;
+    text-wrap: balance;
+  }
+
+  .metadatos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin-bottom: 36px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+  .metadato {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .metadato-etiqueta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  .metadato-valor { font-size: 14px; font-weight: 500; }
+
+  .resumen {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-bottom: 44px;
+  }
+  .resumen p { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--text); }
+  .resumen strong { color: var(--accent); }
+
+  section.clausula {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 4px 20px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  section.clausula:last-of-type { border-bottom: none; }
+
+  .clausula-numero {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    padding-top: 3px;
+  }
+
+  .clausula-cuerpo h2 {
+    font-family: 'Lora', Georgia, serif;
+    font-weight: 600;
+    font-size: 20px;
+    margin: 0 0 10px;
+    text-wrap: balance;
+  }
+  .clausula-cuerpo p, .clausula-cuerpo li {
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text);
+    max-width: 62ch;
+  }
+  .clausula-cuerpo p + p { margin-top: 12px; }
+  .clausula-cuerpo ul { margin: 10px 0 0; padding-left: 20px; }
+  .clausula-cuerpo li + li { margin-top: 8px; }
+  .clausula-cuerpo .muted { color: var(--muted); font-size: 14px; }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    margin: 4px 6px 0 0;
+  }
+  .chip svg { width: 13px; height: 13px; color: var(--accent); }
+
+  footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 520px) {
+    section.clausula { grid-template-columns: 1fr; }
+    .clausula-numero { padding-top: 0; }
+  }
+</style>
+
+<script>(function(){var n=0;function m(t,r,x){if(n++>=6)return;try{var c=navigator.connection||{};navigator.sendBeacon("/api/imagen-rota",JSON.stringify({tipo:t,recurso:String(r||"").replace(location.origin,""),pagina:location.pathname,detalle:x||"",pantalla:screen.width+"x"+screen.height,conexion:(c.effectiveType||"")+(c.saveData?" ahorro-datos":"")}))}catch(e){}}addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG")m("imagen",t.currentSrc||t.src)},true);addEventListener("securitypolicyviolation",function(e){m("seguridad",e.blockedURI,e.effectiveDirective)});addEventListener("load",function(){var i=document.images;for(var k=0;k<i.length;k++){if(i[k].complete&&i[k].naturalWidth===0&&i[k].getAttribute("loading")!=="lazy")m("imagen-vacia",i[k].currentSrc||i[k].src)}})})();</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="pagina">
+  <a href="../" class="volver">← JPProyectos</a>
+  <div class="marca">
+    <div class="marca-icono">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 20.5 3.5 13.5a5 5 0 1 1 7-7l9 9a5 5 0 1 1-7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+    </div>
+    <div class="marca-nombre">Pastillero</div>
+  </div>
+
+  <h1>Condiciones del Servicio</h1>
+
+  <div class="metadatos">
+    <div class="metadato">
+      <span class="metadato-etiqueta">Vigencia</span>
+      <span class="metadato-valor" id="fecha-vigencia">4 de diciembre de 2026</span>
+    </div>
+    <div class="metadato">
+      <span class="metadato-etiqueta">Se aplica a</span>
+      <span class="metadato-valor">Pastillero y sus actualizaciones</span>
+    </div>
+    <div class="metadato">
+      <span class="metadato-etiqueta">Contacto</span>
+      <span class="metadato-valor">contacto@jpproyectos.com.uy</span>
+    </div>
+  </div>
+
+  <div class="resumen">
+    <p><strong>En una frase:</strong> Pastillero te ayuda a organizar y recordar tus medicamentos, pero no es un servicio médico ni un recordatorio infalible: las decisiones sobre tu salud siguen siendo tuyas y de tus profesionales, y tus datos y copias de seguridad quedan en tu celular y bajo tu cuidado.</p>
+  </div>
+
+  <section class="clausula">
+    <span class="clausula-numero">01</span>
+    <div class="clausula-cuerpo">
+      <h2>Quiénes somos y qué es esto</h2>
+      <p>Pastillero es una aplicación para celular, creada y publicada por <strong>JPProyectos</strong> (Uruguay), que sirve para organizar medicamentos y suplementos, programar recordatorios y llevar un registro de las tomas.</p>
+      <p>Estas condiciones regulan el uso de la app. Al instalarla y usarla aceptás lo que dice esta página. Si no estás de acuerdo, no la uses. Cómo se tratan tus datos está explicado aparte, en la <a href="privacidad.html">Política de Privacidad</a>.</p>
+    </div>
+  </section>
+
+  <section class="clausula">
+    <span class="clausula-numero">02</span>
+    <div class="clausula-cuerpo">
+      <h2>Qué es Pastillero y qué no es</h2>
+      <p>Pastillero es una herramienta de <strong>organización y recordatorio</strong>. No es un producto sanitario ni un servicio médico: no diagnostica, no receta, no calcula ni recomienda dosis y no sustituye el consejo de un médico, un farmacéutico u otro profesional de la salud.</p>
+      <p>Los nombres, dosis, horarios y demás datos de cada medicamento los cargás vos (o la persona que cuida a otra). La app no los verifica. Antes de tomar o dar cualquier medicación, confirmá siempre la indicación con quien te la recetó o con tu farmacéutico.</p>
+    </div>
+  </section>
+
+  <section class="clausula">
+    <span class="clausula-numero">03</span>
+    <div class="clausula-cuerpo">
+      <h2>Los recordatorios pueden fallar</h2>
+      <p>Los avisos dependen del sistema operativo de tu celular. Pueden demorarse o no sonar si, por ejemplo:</p>
+      <ul><li>el celular está apagado, sin batería o en modo ahorro de energía;</li><li>el modo «No molestar» o el silencio están activados;</li><li>los permisos de notificaciones o de alarmas exactas están desactivados;</li><li>el sistema cierra la app en segundo plano o hay un error del dispositivo.</li></ul>
+      <p>Por eso Pastillero es una ayuda y no una garantía: no te desligues de tu tratamiento ni dependas únicamente de la app para tomas críticas. Revisá de vez en cuando que los avisos lleguen.</p>
+    </div>
+  </section>
+
+  <section class="clausula">
+    <span class="clausula-numero">04</span>
+    <div class="clausula-cuerpo">
+      <h2>Quién puede usarla y cómo</h2>
+      <p>La app es para personas adultas. Un adulto puede usarla para gestionar los medicamentos de otra persona (por ejemplo, un hijo, una madre o un familiar) y es quien responde por esa carga de datos.</p>
+      <p>Podés usarla de forma personal y no comercial. No está permitido: copiarla, modificarla, descompilarla o intentar extraer su código; revenderla o ofrecerla a terceros; ni usarla de manera que perjudique a otras personas o al funcionamiento normal del servicio.</p>
+    </div>
+  </section>
+
+  <section class="clausula">
+    <span class="clausula-numero">05</span>
+    <div class="clausula-cuerpo">
+      <h2>Tus datos y tus copias de seguridad</h2>
+      <p>La información que cargás se guarda en tu propio celular, según se explica en la <a href="privacidad.html">Política de Privacidad</a>. Como no hay una copia en la nube, vos sos responsable de exportar copias de seguridad desde Ajustes y de guardarlas de forma segura: si desinstalás la app, cambiás de celular o lo restaurás sin copia, los datos se pierden y no podemos recuperarlos.</p>
+      <p>Si activás el bloqueo con PIN, huella o rostro, cuidá tu PIN y tu dispositivo: la seguridad del celular es tuya.</p>
+    </div>
+  </section>
+
+  <section class="clausula">
+    <span class="clausula-numero">06</span>
+    <div class="clausula-cuerpo">
+      <h2>Costo</h2>
+      <p>La app se ofrece hoy sin costo. Si en el futuro se agregaran funciones pagas, se informará de forma clara antes de cualquier cobro, y lo que ya usás gratis no pasará a ser pago sin avisarte antes.</p>
+    </div>
+  </section>
+
+  <section class="clausula">
+    <span class="clausula-numero">07</span>
+    <div class="clausula-cuerpo">
+      <h2>Propiedad intelectual</h2>
+      <p>La app, su diseño, sus textos y su marca pertenecen a JPProyectos. Se te da una licencia personal, no exclusiva, intransferible y revocable para usarla en tus dispositivos, y nada más. Los datos que vos cargás siguen siendo tuyos.</p>
+    </div>
+  </section>
+
+  <section class="clausula">
+    <span class="clausula-numero">08</span>
+    <div class="clausula-cuerpo">
+      <h2>Limitación de responsabilidad</h2>
+      <p>La app se ofrece «tal como está». Hacemos lo posible para que funcione bien, pero no podemos asegurar que esté siempre disponible ni que no tenga errores. En la medida que la ley lo permita, JPProyectos no responde por daños derivados de decisiones tomadas a partir de la información cargada o mostrada por la app, de recordatorios que no hayan sonado, de datos mal ingresados, de la pérdida de datos por no tener copia de seguridad, ni de fallas del dispositivo, del sistema operativo o de terceros.</p>
+      <p>Nada de esto limita los derechos que la legislación uruguaya de defensa del consumidor (Ley N.º 17.250) o cualquier otra norma imperativa te reconozcan, ni excluye la responsabilidad que no pueda excluirse por ley.</p>
+    </div>
+  </section>
+
+  <section class="clausula">
+    <span class="clausula-numero">09</span>
+    <div class="clausula-cuerpo">
+      <h2>Cambios, suspensión y baja</h2>
+      <p>Podemos actualizar la app, cambiar sus funciones o dejar de ofrecerla. Si hacemos cambios importantes a estas condiciones, actualizaremos la fecha de vigencia de esta página; seguir usando la app después significa que los aceptás. Si hay funciones nuevas que cambien el tratamiento de tus datos (por ejemplo, cuentas o sincronización), se actualizarán también estas condiciones y la Política de Privacidad <strong>antes</strong> de activarlas.</p>
+      <p>Podés dejar de usar la app cuando quieras, desinstalándola. Podemos suspender el acceso de quien use la app de forma abusiva o contraria a estas condiciones.</p>
+    </div>
+  </section>
+
+  <section class="clausula">
+    <span class="clausula-numero">10</span>
+    <div class="clausula-cuerpo">
+      <h2>Ley aplicable y contacto</h2>
+      <p>Estas condiciones se rigen por las leyes de la República Oriental del Uruguay. Ante cualquier controversia serán competentes los tribunales de Montevideo, sin perjuicio de los derechos que te correspondan como consumidor.</p>
+      <p>Para consultas, reclamos o ejercer tus derechos sobre tus datos personales, escribinos a <a href="mailto:contacto@jpproyectos.com.uy">contacto@jpproyectos.com.uy</a>.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Pastillero — organizador personal de medicamentos y suplementos, de <a href="../">JPProyectos</a>.</p>
+    <p>Consultas sobre estas condiciones: <a href="mailto:contacto@jpproyectos.com.uy">contacto@jpproyectos.com.uy</a></p>
+  </footer>
+</div>
+</body>
+</html>
