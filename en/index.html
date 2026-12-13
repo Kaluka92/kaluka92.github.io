@@ -125,6 +125,7 @@ h1::after { content: ""; display: inline-block; width: .56em; height: .1em; marg
 .capturas.dos { padding-bottom: 15%; }
 .capturas.dos a:nth-child(2) { position: absolute; bottom: 0; right: -4%; width: 44%; }
 .trabajo:nth-of-type(even) .capturas.dos a:nth-child(2) { right: auto; left: -4%; }
+.trabajo:nth-of-type(odd) .capturas.dos ~ .relato { padding-left: 5%; }   /* la 2.ª captura sobresale a la derecha: que no tape el texto */
 .capturas.dos a:nth-child(2) img { box-shadow: 0 0 0 6px var(--papel); }
 .trabajo .capturas.cel { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; grid-column: 6 / span 5; padding-bottom: 44px; }
 .capturas.cel img { border-radius: 18px; }
@@ -311,6 +312,17 @@ footer a { text-underline-offset: 3px; }
           <h3>Pastillero</h3>
           <p>Medication reminders for you or the person you care for, with dose history and stock tracking. Data stays on the phone only.</p>
           <div class="links"><a href="/pastillero/privacidad.html">Privacy policy (Spanish)</a></div>
+        </div>
+      </article>
+      <article class="trabajo">
+        <div class="capturas dos">
+          <a href="/capturas/repuestos-mostrador.webp" target="_blank" rel="noopener"><img src="/capturas/repuestos-mostrador.webp" width="960" height="600" loading="lazy" alt="Parts counter search with results, stock and price (sample data)"></a>
+          <a href="/capturas/repuestos-ficha.webp" target="_blank" rel="noopener"><img src="/capturas/repuestos-ficha.webp" width="960" height="600" loading="lazy" alt="Part detail with stock below the minimum, price with VAT and codes (sample data)"></a>
+        </div>
+        <div class="relato">
+          <span class="etiqueta">Custom-built, in development</span>
+          <h3>Stock and sales system for a truck parts store</h3>
+          <p>Search by part code (with or without dashes) or by description, even with typos; stock kept as a ledger of movements that cannot be edited; prices in US dollars with VAT and the central bank (BCU) exchange rate; owner, counter and warehouse roles, with two-step verification and a barcode reader that uses the phone camera.</p>
         </div>
       </article>
     </div>

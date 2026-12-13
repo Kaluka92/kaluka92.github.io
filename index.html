@@ -125,6 +125,7 @@ h1::after { content: ""; display: inline-block; width: .56em; height: .1em; marg
 .capturas.dos { padding-bottom: 15%; }
 .capturas.dos a:nth-child(2) { position: absolute; bottom: 0; right: -4%; width: 44%; }
 .trabajo:nth-of-type(even) .capturas.dos a:nth-child(2) { right: auto; left: -4%; }
+.trabajo:nth-of-type(odd) .capturas.dos ~ .relato { padding-left: 5%; }   /* la 2.ª captura sobresale a la derecha: que no tape el texto */
 .capturas.dos a:nth-child(2) img { box-shadow: 0 0 0 6px var(--papel); }
 .trabajo .capturas.cel { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; grid-column: 6 / span 5; padding-bottom: 44px; }
 .capturas.cel img { border-radius: 18px; }
@@ -311,6 +312,17 @@ footer a { text-underline-offset: 3px; }
           <h3>Pastillero</h3>
           <p>Recordatorios de medicamentos para vos o para la persona que cuidás, con historial de tomas y control de stock. Los datos quedan solo en el celular.</p>
           <div class="links"><a href="pastillero/privacidad.html">Política de privacidad</a></div>
+        </div>
+      </article>
+      <article class="trabajo">
+        <div class="capturas dos">
+          <a href="capturas/repuestos-mostrador.webp" target="_blank" rel="noopener"><img src="capturas/repuestos-mostrador.webp" width="960" height="600" loading="lazy" alt="Mostrador de repuestos con resultados, stock y precio (datos de ejemplo)"></a>
+          <a href="capturas/repuestos-ficha.webp" target="_blank" rel="noopener"><img src="capturas/repuestos-ficha.webp" width="960" height="600" loading="lazy" alt="Ficha de un repuesto con stock bajo el mínimo, precio con IVA y códigos (datos de ejemplo)"></a>
+        </div>
+        <div class="relato">
+          <span class="etiqueta">A medida, en desarrollo</span>
+          <h3>Sistema de stock y ventas para un comercio de repuestos de camiones</h3>
+          <p>Buscador por código (con o sin guiones) o por descripción, aunque tenga errores de tipeo; stock como libro de movimientos que no se edita; precios en dólares con IVA y cotización del BCU; roles de dueño, mostrador y depósito, con verificación en dos pasos y lector de códigos con la cámara del celular.</p>
         </div>
       </article>
     </div>

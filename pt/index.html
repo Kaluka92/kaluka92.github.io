@@ -125,6 +125,7 @@ h1::after { content: ""; display: inline-block; width: .56em; height: .1em; marg
 .capturas.dos { padding-bottom: 15%; }
 .capturas.dos a:nth-child(2) { position: absolute; bottom: 0; right: -4%; width: 44%; }
 .trabajo:nth-of-type(even) .capturas.dos a:nth-child(2) { right: auto; left: -4%; }
+.trabajo:nth-of-type(odd) .capturas.dos ~ .relato { padding-left: 5%; }   /* la 2.ª captura sobresale a la derecha: que no tape el texto */
 .capturas.dos a:nth-child(2) img { box-shadow: 0 0 0 6px var(--papel); }
 .trabajo .capturas.cel { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; grid-column: 6 / span 5; padding-bottom: 44px; }
 .capturas.cel img { border-radius: 18px; }
@@ -311,6 +312,17 @@ footer a { text-underline-offset: 3px; }
           <h3>Pastillero</h3>
           <p>Lembretes de medicamentos para você ou para a pessoa de quem você cuida, com histórico de doses e controle de estoque. Os dados ficam só no celular.</p>
           <div class="links"><a href="/pastillero/privacidad.html">Política de privacidade (em espanhol)</a></div>
+        </div>
+      </article>
+      <article class="trabajo">
+        <div class="capturas dos">
+          <a href="/capturas/repuestos-mostrador.webp" target="_blank" rel="noopener"><img src="/capturas/repuestos-mostrador.webp" width="960" height="600" loading="lazy" alt="Balcão de peças com resultados, estoque e preço (dados de exemplo)"></a>
+          <a href="/capturas/repuestos-ficha.webp" target="_blank" rel="noopener"><img src="/capturas/repuestos-ficha.webp" width="960" height="600" loading="lazy" alt="Ficha de uma peça com estoque abaixo do mínimo, preço com IVA e códigos (dados de exemplo)"></a>
+        </div>
+        <div class="relato">
+          <span class="etiqueta">Sob medida, em desenvolvimento</span>
+          <h3>Sistema de estoque e vendas para uma loja de peças de caminhão</h3>
+          <p>Busca por código da peça (com ou sem hifens) ou por descrição, mesmo com erros de digitação; estoque como um livro de movimentos que não se edita; preços em dólares com IVA e a cotação do BCU (banco central); funções de dono, balcão e depósito, com verificação em duas etapas e leitor de códigos com a câmera do celular.</p>
         </div>
       </article>
     </div>
