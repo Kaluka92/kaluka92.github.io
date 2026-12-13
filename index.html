@@ -125,7 +125,7 @@ h1::after { content: ""; display: inline-block; width: .56em; height: .1em; marg
 .capturas.dos { padding-bottom: 15%; }
 .capturas.dos a:nth-child(2) { position: absolute; bottom: 0; right: -4%; width: 44%; }
 .trabajo:nth-of-type(even) .capturas.dos a:nth-child(2) { right: auto; left: -4%; }
-.trabajo:nth-of-type(odd) .capturas.dos ~ .relato { padding-left: 5%; }   /* la 2.ª captura sobresale a la derecha: que no tape el texto */
+@media (min-width: 901px) { .trabajo:nth-of-type(odd) .capturas.dos ~ .relato { padding-left: 5%; } }
 .capturas.dos a:nth-child(2) img { box-shadow: 0 0 0 6px var(--papel); }
 .trabajo .capturas.cel { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; grid-column: 6 / span 5; padding-bottom: 44px; }
 .capturas.cel img { border-radius: 18px; }
