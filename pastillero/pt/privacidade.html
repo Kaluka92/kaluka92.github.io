@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7e74b1P+fmjn2mKaSTfaL8pkHaq9RTJJHCgFIUt9nFQ='; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Privacidade do Pastillero</title>
+<meta name="description" content="Política de privacidade do Pastillero, o app de lembretes de medicamentos da JPProyectos.">
+<link rel="alternate" hreflang="es" href="https://jpproyectos.com.uy/pastillero/privacidad.html">
+<link rel="alternate" hreflang="pt-BR" href="https://jpproyectos.com.uy/pastillero/pt/privacidade.html">
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,500;0,600;0,700;1,500&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@500&display=swap');
+
+  :root {
+    --bg: #F5FBFA;
+    --surface: #FFFFFF;
+    --surface-2: #EEF7F5;
+    --text: #0F1E1C;
+    --muted: #55716D;
+    --border: #DCEAE7;
+    --accent: #0D9488;
+    --accent-ink: #FFFFFF;
+    --shadow: 0 1px 2px rgba(15,30,28,0.04), 0 8px 24px rgba(15,30,28,0.06);
+  }
+
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0B1615;
+      --surface: #11201E;
+      --surface-2: #162624;
+      --text: #E8F3F1;
+      --muted: #96B0AC;
+      --border: #1E3330;
+      --accent: #35C4B4;
+      --accent-ink: #06211E;
+      --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0B1615;
+    --surface: #11201E;
+    --surface-2: #162624;
+    --text: #E8F3F1;
+    --muted: #96B0AC;
+    --border: #1E3330;
+    --accent: #35C4B4;
+    --accent-ink: #06211E;
+    --shadow: 0 1px 2px rgba(0,0,0,0.3), 0 8px 24px rgba(0,0,0,0.35);
+  }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Inter', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .pagina {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 56px 24px 96px;
+  }
+
+  .volver {
+    display: inline-block;
+    font-size: 13px;
+    color: var(--muted);
+    text-decoration: none;
+    margin-bottom: 28px;
+  }
+  .volver:hover { color: var(--accent); }
+  .marca {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 40px;
+  }
+  .marca-icono {
+    width: 40px;
+    height: 40px;
+    border-radius: 12px;
+    background: var(--accent);
+    color: var(--accent-ink);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .marca-icono svg { width: 22px; height: 22px; }
+  .marca-nombre {
+    font-family: 'Lora', Georgia, serif;
+    font-weight: 700;
+    font-size: 19px;
+    letter-spacing: -0.01em;
+  }
+
+  h1 {
+    font-family: 'Lora', Georgia, serif;
+    font-weight: 700;
+    font-style: italic;
+    font-size: clamp(32px, 5.5vw, 44px);
+    line-height: 1.1;
+    margin: 0 0 14px;
+    text-wrap: balance;
+  }
+
+  .metadatos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px 22px;
+    margin-bottom: 36px;
+    padding-bottom: 28px;
+    border-bottom: 1px solid var(--border);
+  }
+  .metadato {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+  .metadato-etiqueta {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 10.5px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--muted);
+  }
+  .metadato-valor { font-size: 14px; font-weight: 500; }
+
+  .resumen {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 22px 24px;
+    margin-bottom: 44px;
+  }
+  .resumen p { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--text); }
+  .resumen strong { color: var(--accent); }
+
+  section.clausula {
+    display: grid;
+    grid-template-columns: 44px 1fr;
+    gap: 4px 20px;
+    padding: 28px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  section.clausula:last-of-type { border-bottom: none; }
+
+  .clausula-numero {
+    font-family: 'IBM Plex Mono', monospace;
+    font-size: 13px;
+    color: var(--accent);
+    padding-top: 3px;
+  }
+
+  .clausula-cuerpo h2 {
+    font-family: 'Lora', Georgia, serif;
+    font-weight: 600;
+    font-size: 20px;
+    margin: 0 0 10px;
+    text-wrap: balance;
+  }
+  .clausula-cuerpo p, .clausula-cuerpo li {
+    font-size: 15.5px;
+    line-height: 1.65;
+    color: var(--text);
+    max-width: 62ch;
+  }
+  .clausula-cuerpo p + p { margin-top: 12px; }
+  .clausula-cuerpo ul { margin: 10px 0 0; padding-left: 20px; }
+  .clausula-cuerpo li + li { margin-top: 8px; }
+  .clausula-cuerpo .muted { color: var(--muted); font-size: 14px; }
+
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 12px;
+    font-size: 13px;
+    font-weight: 500;
+    margin: 4px 6px 0 0;
+  }
+  .chip svg { width: 13px; height: 13px; color: var(--accent); }
+
+  footer {
+    margin-top: 48px;
+    padding-top: 24px;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  footer p { margin: 0; font-size: 13px; color: var(--muted); line-height: 1.6; }
+  footer a { color: var(--accent); text-decoration: none; }
+  footer a:hover { text-decoration: underline; }
+
+  @media (max-width: 520px) {
+    section.clausula { grid-template-columns: 1fr; }
+    .clausula-numero { padding-top: 0; }
+  }
+</style>
+
+<script>(function(){var n=0;function m(t,r,x){if(n++>=6)return;try{var c=navigator.connection||{};navigator.sendBeacon("/api/imagen-rota",JSON.stringify({tipo:t,recurso:String(r||"").replace(location.origin,""),pagina:location.pathname,detalle:x||"",pantalla:screen.width+"x"+screen.height,conexion:(c.effectiveType||"")+(c.saveData?" ahorro-datos":"")}))}catch(e){}}addEventListener("error",function(e){var t=e.target;if(t&&t.tagName==="IMG")m("imagen",t.currentSrc||t.src)},true);addEventListener("securitypolicyviolation",function(e){m("seguridad",e.blockedURI,e.effectiveDirective)});addEventListener("load",function(){var i=document.images;for(var k=0;k<i.length;k++){if(i[k].complete&&i[k].naturalWidth===0&&i[k].getAttribute("loading")!=="lazy")m("imagen-vacia",i[k].currentSrc||i[k].src)}})})();</script>
+<script defer src="/_vercel/insights/script.js"></script>
+</head>
+<body>
+<div class="pagina">
+  <a href="/pt" class="volver">← JPProyectos</a>
+  <p class="muted" style="margin:0 0 14px;font-size:13px"><a style="color:var(--accent);text-decoration:none" href="../privacidad.html" hreflang="es" lang="es">Versión en español</a></p>
+  <div class="marca">
+    <div class="marca-icono">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10.5 20.5 3.5 13.5a5 5 0 1 1 7-7l9 9a5 5 0 1 1-7 7Z"/><path d="m8.5 8.5 7 7"/></svg>
+    </div>
+    <div class="marca-nombre">Pastillero</div>
+  </div>
+
+  <h1>Política de Privacidade</h1>
+
+  <div class="metadatos">
+    <div class="metadato">
+      <span class="metadato-etiqueta">Vigência</span>
+      <span class="metadato-valor" id="fecha-vigencia">17 de dezembro de 2026</span>
+    </div>
+    <div class="metadato">
+      <span class="metadato-etiqueta">Versão do app</span>
+      <span class="metadato-valor">1.6.0</span>
+    </div>
+    <div class="metadato">
+      <span class="metadato-etiqueta">Contato</span>
+      <span class="metadato-valor">contacto@jpproyectos.com.uy</span>
+    </div>
+  </div>
+
+  <div class="resumen">
+    <p><strong>Em uma frase:</strong> o Pastillero guarda tudo — sua ficha, seus medicamentos e seu histórico de doses — somente no seu próprio celular. Seus dados de saúde não são enviados a nenhum servidor, não há contas de usuário e não compartilhamos nem vendemos suas informações a ninguém. Se você escolher ativá-las, pode compartilhar estatísticas de uso 100% anônimas para nos ajudar a melhorar o app — elas vêm desativadas por padrão.</p>
+  </div>
+
+  <section class="clausula">
+    <span class="clausula-numero">01</span>
+    <div class="clausula-cuerpo">
+      <h2>Quais dados o app trata</h2>
+      <p>O Pastillero é um organizador de medicamentos e suplementos. Para funcionar, ele guarda no armazenamento privado do seu celular:</p>
+      <ul>
+        <li>Os dados da ficha de cada pessoa que você cadastrar (nome, data de nascimento, tipo sanguíneo, alergias, condições médicas e contato de emergência).</li>
+        <li>Os medicamentos e suplementos cadastrados, com seus horários, doses e — se você ativar — o estoque disponível.</li>
+        <li>O histórico de doses: o que foi marcado como tomado ou pulado, e quando.</li>
+        <li>Se você ativar o bloqueio do app, o PIN que escolher (também guardado somente no celular).</li>
+      </ul>
+      <p class="muted">Todas essas informações são as que você mesmo cadastra à mão. O app não acessa nenhum outro dado do celular nem dos seus contatos.</p>
+    </div>
+  </section>
+
+  <section class="clausula">
+    <span class="clausula-numero">02</span>
+    <div class="clausula-cuerpo">
+      <h2>Onde essas informações ficam</h2>
+      <p>Tudo é guardado exclusivamente no armazenamento local do dispositivo, usando o armazenamento privado do sistema operacional. O Pastillero não tem servidor próprio, seus dados de saúde nunca saem do celular e o app não funciona com conta de usuário nem login.</p>
+      <p>A única coisa que o app consulta pela internet, ao abrir, é se há uma versão nova disponível. Para isso ele se comunica com os servidores da Expo, o serviço pelo qual as atualizações são publicadas, e envia apenas dados técnicos (a versão do app, o sistema operacional e um identificador anônimo da instalação que a Expo usa para entregar as atualizações; como em qualquer conexão com a internet, o servidor também vê o endereço IP). Essa consulta nunca inclui seus dados nem os dos seus medicamentos.</p>
+      <p>Isso também significa que, se você desinstalar o app, trocar de celular ou restaurar de fábrica sem ter exportado uma cópia, essas informações se perdem: não há cópia na nuvem que as recupere. O Pastillero também não entra no backup automático do Google: para passar seus dados a outro celular, use a cópia de segurança do app (veja abaixo).</p>
+    </div>
+  </section>
+
+  <section class="clausula">
+    <span class="clausula-numero">03</span>
+    <div class="clausula-cuerpo">
+      <h2>Cópias de segurança</h2>
+      <p>Em Ajustes você pode exportar manualmente um arquivo com todos os seus dados, para guardá-lo onde preferir (por exemplo, no seu e-mail ou em um serviço de armazenamento na nuvem que você já use). Esse arquivo é gerado e compartilhado usando as funções nativas do seu celular; o Pastillero não tem acesso a onde ele vai parar nem ao seu conteúdo depois de compartilhado.</p>
+      <p>A pessoa usuária é responsável por guardar e proteger esse arquivo, já que ele contém informações de saúde.</p>
+      <p>O mesmo vale para os PDFs que você pode gerar (a ficha de emergência de uma pessoa e o relatório de doses): eles são montados no seu celular e compartilhados com as funções nativas do sistema, para onde você escolher; o Pastillero não os envia a nenhum servidor.</p>
+    </div>
+  </section>
+
+  <section class="clausula">
+    <span class="clausula-numero">04</span>
+    <div class="clausula-cuerpo">
+      <h2>Permissões que o app pede</h2>
+      <p>O Pastillero pede as seguintes permissões do sistema operacional, e somente para o que indicam:</p>
+      <ul>
+        <li>Notificações</li>
+        <li>Face ID / impressão digital</li>
+        <li>Alarmes exatos (Android)</li>
+      </ul>
+      <p>As notificações são usadas unicamente para avisar você no horário programado de cada dose; são geradas e processadas no próprio celular. O aviso mostra o nome do medicamento e, se você cadastrou, a dose (e o nome da pessoa, se for outra ficha): conforme a configuração do seu celular, ele pode aparecer na tela de bloqueio. Face ID ou impressão digital (se você ativar em Ajustes) são usados somente para desbloquear o app localmente, por meio das funções de segurança do sistema operacional: o Pastillero nunca recebe nem guarda sua digital ou seu rosto, essas informações são tratadas pelo próprio sistema operacional.</p>
+      <p>No Android, a permissão de <strong>alarmes exatos</strong> faz com que o aviso de cada dose toque na hora certa e não com minutos de atraso; você a concede nos Ajustes do sistema (o app pede com um botão) e pode retirá-la quando quiser. Ela é usada somente para programar esses avisos.</p>
+    </div>
+  </section>
+
+  <section class="clausula">
+    <span class="clausula-numero">05</span>
+    <div class="clausula-cuerpo">
+      <h2>Terceiros, análises e publicidade</h2>
+      <p>O Pastillero não exibe anúncios e não vende nem compartilha suas informações com ninguém.</p>
+      <p>Em Ajustes → "Análises anônimas" você pode escolher, de forma totalmente voluntária, nos ajudar a melhorar o app compartilhando estatísticas de uso genéricas (por exemplo, com que frequência certas funções são usadas), usando o PostHog como provedor de análises. Essa opção vem <strong>desativada por padrão</strong>: só é ativada se você a ativar manualmente, e pode desativá-la quando quiser no mesmo lugar.</p>
+      <p>Mesmo que você a ative, esses eventos nunca incluem seu nome, o nome dos seus medicamentos ou suplementos, doses, horários, nem qualquer outro dado de saúde ou identificável — e também não se usa nenhum identificador que vincule você como pessoa (você não faz login nem se identifica de nenhuma forma). O que é enviado é um identificador aleatório da instalação, que serve apenas para contar quantas instalações distintas usam uma função, e dados técnicos como a versão do app, o sistema operacional e o modelo do aparelho; a localização não é usada. O PostHog recebe esses eventos em servidores nos Estados Unidos e, como em qualquer conexão com a internet, o servidor dele vê o endereço IP. Se você desativar a opção, esse identificador é apagado do celular. Fora a consulta de atualizações (veja acima), é a única coisa que sai do celular, e somente se você decidir habilitá-la. Quando você registra uma dose, apenas se conta que ela ocorreu; nunca se envia se você a marcou como tomada ou pulada.</p>
+      <p>Fora dessa opção, o Pastillero não integra nenhum outro SDK de terceiros nem rastreamento publicitário.</p>
+    </div>
+  </section>
+
+  <section class="clausula">
+    <span class="clausula-numero">06</span>
+    <div class="clausula-cuerpo">
+      <h2>Menores de idade</h2>
+      <p>Um cuidador pode usar o Pastillero para gerenciar os medicamentos de outra pessoa, inclusive um filho, filha ou familiar menor de idade, sempre sob a responsabilidade do adulto que cadastra essa ficha. O app não é destinado a que um menor o use ou o configure sozinho.</p>
+    </div>
+  </section>
+
+  <section class="clausula">
+    <span class="clausula-numero">07</span>
+    <div class="clausula-cuerpo">
+      <h2>Aviso importante sobre o conteúdo</h2>
+      <p>O Pastillero é uma ferramenta de organização e lembrete. Não oferece aconselhamento médico, não substitui um profissional de saúde e não deve ser usado para tomar decisões sobre tratamentos. Em caso de qualquer dúvida sobre um medicamento, consulte seu médico ou farmacêutico.</p>
+    </div>
+  </section>
+
+  <section class="clausula">
+    <span class="clausula-numero">08</span>
+    <div class="clausula-cuerpo">
+      <h2>Excluir seus dados</h2>
+      <p>Você pode apagar as informações de uma ficha (e seus medicamentos e histórico) a qualquer momento no próprio app, tocando em "Excluir ficha". Se você excluir apenas um medicamento, ele deixa de aparecer na sua lista e na agenda, mas as doses passadas continuam no Histórico (com o rótulo «Medicamento excluído») até você excluir a ficha. Desinstalar o app também elimina tudo o que estava guardado localmente, já que não resta nenhuma cópia em nenhum outro lugar.</p>
+    </div>
+  </section>
+
+  <section class="clausula">
+    <span class="clausula-numero">09</span>
+    <div class="clausula-cuerpo">
+      <h2>Seus direitos e a lei aplicável</h2>
+      <p>O Pastillero é oferecido em vários países da América Latina. Quem o publica, e é responsável pelo pouco que é tratado fora do seu celular, é a JPProyectos (Juan Pablo Riverón San Pedro), com sede em Montevidéu, Uruguai.</p>
+      <p>Dados de saúde são dados sensíveis, e por isso o Pastillero foi feito para que eles não saiam do seu celular. A JPProyectos não recebe sua ficha, seus medicamentos nem seu histórico, não os vê e não pode corrigi-los nem apagá-los por você: você mesmo os administra no app (veja «Excluir seus dados»). A única coisa que poderíamos ter é o descrito na seção 05: o identificador aleatório da instalação, se você ativou as análises anônimas, e os dados técnicos da consulta de atualizações.</p>
+      <p>Se você quiser acessar, corrigir, eliminar ou se opor ao tratamento de qualquer dado seu que tenhamos, escreva para <a href="mailto:contacto@jpproyectos.com.uy">contacto@jpproyectos.com.uy</a>. Respondemos o mais rápido possível e dentro dos prazos da lei que se aplique a você.</p>
+      <p>Tratamos os dados conforme a Lei n.º 18.331 de Proteção de Dados Pessoais do Uruguai e respeitamos as normas de proteção de dados do seu país de residência que sejam de ordem pública (por exemplo, a LGPD — Lei n.º 13.709/2018 — no Brasil). Você pode apresentar uma reclamação à Autoridade Nacional de Proteção de Dados (ANPD), no Brasil, à autoridade de proteção de dados do seu país ou à Unidade Reguladora e de Controle de Dados Pessoais (URCDP) do Uruguai.</p>
+      <p>Se você ativar as análises anônimas, o identificador e os dados técnicos são enviados a servidores do PostHog nos Estados Unidos: ao ativar a opção, você aceita essa transferência internacional, e pode desativá-la quando quiser em Ajustes. A consulta de atualizações passa por servidores da Expo, que podem estar fora do seu país.</p>
+    </div>
+  </section>
+
+  <section class="clausula">
+    <span class="clausula-numero">10</span>
+    <div class="clausula-cuerpo">
+      <h2>Mudanças nesta política</h2>
+      <p>Se esta política mudar, a data de vigência no início desta mesma página será atualizada. Recomendamos revisá-la de vez em quando se você tiver interesse em saber como o app trata seus dados.</p>
+    </div>
+  </section>
+
+  <footer>
+    <p>Pastillero — organizador pessoal de medicamentos e suplementos, da <a href="/pt">JPProyectos</a>.</p>
+    <p><a href="condicoes.html">Condições do Serviço</a> · Dúvidas: <a href="mailto:contacto@jpproyectos.com.uy">contacto@jpproyectos.com.uy</a></p>
+  </footer>
+</div>
+</body>
+</html>
