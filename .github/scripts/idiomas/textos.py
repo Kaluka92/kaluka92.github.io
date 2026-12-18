@@ -73,7 +73,7 @@ T = [
 ('<p>Recordatorios de medicamentos para vos o para la persona que cuidás, con historial de tomas y control de stock. Los datos quedan solo en el celular.</p>', '<p>Medication reminders for you or the person you care for, with dose history and stock tracking. Data stays on the phone only.</p>', '<p>Lembretes de medicamentos para você ou para a pessoa de quem você cuida, com histórico de doses e controle de estoque. Os dados ficam só no celular.</p>'),
 ('alt="Pastillero: tomas del día, con una atrasada y las ya tomadas"', 'alt="Pastillero: today’s doses, one overdue and the ones already taken"', 'alt="Pastillero: doses do dia, uma atrasada e as já tomadas"'),
 ('alt="Pastillero: lista de medicamentos con horarios y aviso de que conviene reponer"', 'alt="Pastillero: medication list with schedules and a low-stock warning"', 'alt="Pastillero: lista de medicamentos com horários e aviso de estoque baixo"'),
-('>Política de privacidad</a></div>', '>Privacy policy (Spanish)</a></div>', '>Política de privacidade (em espanhol)</a></div>'),
+('<a href="pastillero/privacidad.html">Política de privacidad</a></div>', '<a href="pastillero/privacidad.html">Privacy policy (Spanish)</a></div>', '<a href="pastillero/pt/privacidade.html">Política de privacidade</a></div>'),
 # cómo trabajo
 ('<h2>Cómo trabajo</h2>', '<h2>How I work</h2>', '<h2>Como trabalho</h2>'),
 ('<p>Cuatro etapas, con el sistema funcionando desde las primeras semanas para que lo pruebes con tus datos.</p>', '<p>Four stages, with the system running from the first weeks so you can try it with your own data.</p>', '<p>Quatro etapas, com o sistema funcionando desde as primeiras semanas para você testar com os seus dados.</p>'),
@@ -127,5 +127,5 @@ T = [
 ('<p class="alternativa">O escribime a <a', '<p class="alternativa">Or email me at <a', '<p class="alternativa">Ou escreva para <a'),
 # pie
 ('<span>Las visitas se miden de forma anónima, sin cookies.</span>', '<span>Visits are measured anonymously, without cookies.</span>', '<span>As visitas são medidas de forma anônima, sem cookies.</span>'),
-('>Privacidad de Pastillero</a>', '>Pastillero privacy (Spanish)</a>', '>Privacidade do Pastillero (em espanhol)</a>'),
+('<a href="pastillero/privacidad.html">Privacidad de Pastillero</a>', '<a href="pastillero/privacidad.html">Pastillero privacy (Spanish)</a>', '<a href="pastillero/pt/privacidade.html">Privacidade do Pastillero</a>'),
 ]
