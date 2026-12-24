@@ -217,4 +217,5 @@ Dirección de arte (estándar de JPProyectos, aprobada por el usuario el 2026-11
 
 ### 2026-12-24 — Pastillero publicada: enlace a Google Play en la portada (Claude Code; pedido de Juan)
 - La 1.6.0 (10) está publicada en Google Play (18 países de Latinoamérica). La portada (es/en/pt) cambia «próximamente» por «en Google Play para Latinoamérica» y suma el enlace a la ficha.
-- Probado: `generar.py --revisar`, `node --test`, 390 y 1280 px sin desborde.
+- Probado: `generar.py --revisar`, `node --test`, 390 y 1280 px sin desborde. Los enlaces usan `flex-wrap` para no quedar corridos en pantallas angostas.
+- Pendiente: mirar la portada publicada después del merge.
