@@ -214,3 +214,8 @@ Dirección de arte (estándar de JPProyectos, aprobada por el usuario el 2026-11
 - **Verificado:** `generar.py --revisar`, enlaces internos (16 páginas), 22 tests, vista local a 390 y 1280 px sin desborde. **No verificado en producción** (hacerlo tras el merge) ni la traducción por una persona nativa; sin revisión de abogado (decisión de Juan).
 - **Corrección:** la entrada anterior decía que la app ya estaba enviada a revisión; no era cierto todavía.
 - **Pendiente:** si se agrega ficha en inglés en Play, la URL de política puede ser `https://jpproyectos.com.uy/pastillero/en/privacy.html`.
+
+### 2026-12-24 — Pastillero publicada: enlace a Google Play en la portada (Claude Code; pedido de Juan)
+- La 1.6.0 (10) está publicada en Google Play (18 países de Latinoamérica). La portada (es/en/pt) cambia «próximamente» por «en Google Play para Latinoamérica» y suma el enlace a la ficha.
+- Probado: `generar.py --revisar`, `node --test`, 390 y 1280 px sin desborde. Los enlaces usan `flex-wrap` para no quedar corridos en pantallas angostas.
+- Pendiente: mirar la portada publicada después del merge.
